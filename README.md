@@ -4,23 +4,6 @@
 
 Veritab 将需求推进、缺陷处理、测试用例、执行任务和质量度量放在同一项目空间中，帮助团队围绕同一份业务事实协作，减少跨工具传递造成的信息断层，让研发过程可追踪、质量结果可验证。
 
-## 平台价值
-
-- **统一研发上下文**：需求、任务、缺陷、用例、执行结果和附件在项目内关联管理。
-- **形成质量闭环**：从需求评审、开发交付到测试执行、缺陷跟踪和结果归档保持连续。
-- **明确责任与进度**：通过负责人、阶段、计划日期、执行人和状态呈现真实进展。
-- **保留过程证据**：关键变更、评论、执行记录、附件和审计信息集中沉淀。
-- **支持团队协作**：以组织、项目、成员和细粒度权限控制数据范围与操作边界。
-
-```mermaid
-flowchart LR
-  R["需求管理"] --> P["计划与交付"]
-  P --> T["测试用例"]
-  T --> E["测试执行"]
-  E --> D["缺陷跟踪"]
-  D --> P
-  E --> Q["质量度量"]
-```
 
 ## 核心功能
 
@@ -44,64 +27,36 @@ flowchart LR
 
 <img width="2932" height="2310" alt="20261209-123648" src="https://github.com/user-attachments/assets/30c36034-c1a5-4a73-a9a0-b3e3f03e4774" />
 
+
 ## 缺陷跟踪
 
 缺陷支持待处理、处理中、已解决、已驳回、已关闭等状态流转，可关联需求和测试用例，并保留评论、附件与变更记录。测试执行失败或阻塞时，也可以基于当前执行结果创建缺陷并由用户确认后提交。
 
-> **截图占位｜缺陷跟踪**<br>
-> 展示缺陷列表、筛选条件与缺陷详情。后续可在此处替换为平台实际截图。
+<img width="2940" height="1476" alt="20261209-131827" src="https://github.com/user-attachments/assets/7172e1a0-4055-4763-9908-560aecabb2ac" />
+
 
 ## 测试用例与执行
 
 测试用例按目录组织，支持需求关联、附件、CSV/JSON/XMind 导入和脑图视图。执行任务可以指定版本、环境、截止时间、用例范围和执行人；执行过程保存步骤状态，完成后进入归档并生成可追溯的执行结果。
 
-> **截图占位｜测试用例管理**<br>
-> 展示用例目录树、用例列表或脑图视图。后续可在此处替换为平台实际截图。
 
-> **截图占位｜测试执行任务**<br>
-> 展示任务范围选择、人员分派或执行结果页面。后续可在此处替换为平台实际截图。
+**测试用例管理**
 
-## 质量与项目视图
+<img width="2932" height="2396" alt="20261209-132109" src="https://github.com/user-attachments/assets/f0626f81-0688-46f7-b267-541715b8edb3" />
+<img width="2940" height="1450" alt="image" src="https://github.com/user-attachments/assets/155ad12d-f3ec-4d07-afc2-bbdab29c2cae" />
+<img width="2940" height="1426" alt="image" src="https://github.com/user-attachments/assets/ebeba878-f5e0-4610-b20d-484ff24a10e0" />
+<img width="2940" height="1478" alt="image" src="https://github.com/user-attachments/assets/c05be566-f853-4553-8f44-67a5e9b2b9d7" />
 
-项目概览集中呈现需求、任务、用例、缺陷、成员和最近动态；我的工作台聚合当前用户负责且尚未完成的事项。质量度量基于项目真实数据统计需求覆盖、测试结果、缺陷风险和变化趋势，为交付判断提供统一口径。
 
-> **截图占位｜项目概览与质量度量**<br>
-> 展示项目概览、个人工作台或质量指标页面。后续可在此处替换为平台实际截图。
+**测试执行任务**
 
-## 系统架构
+<img width="2940" height="1476" alt="image" src="https://github.com/user-attachments/assets/b7f41aa5-d092-45ed-8491-6b8943f8c3d1" />
+<img width="2940" height="1468" alt="image" src="https://github.com/user-attachments/assets/ec47e12e-7dc7-4478-bcc2-8baeb8ca4643" />
 
-Veritab 采用 TypeScript Monorepo 与模块化单体架构。PostgreSQL 是业务数据的唯一事实源，Redis 用于缓存、短生命周期协调和实时事件传播，附件存放在 S3 兼容对象存储中。
+**归档任务执行报告**
+<img width="2940" height="1476" alt="image" src="https://github.com/user-attachments/assets/a4f42097-7d70-4ff1-9df6-bea9e5f20b78" />
+<img width="2932" height="2286" alt="image" src="https://github.com/user-attachments/assets/6ee7072f-2285-4c97-865d-51cc9b1a1c58" />
 
-```mermaid
-flowchart TB
-  User["用户浏览器"] --> Web["React Web"]
-  Web --> API["NestJS API"]
-  API --> PG[("PostgreSQL")]
-  API --> Redis[("Redis")]
-  API --> S3[("S3 兼容对象存储")]
-  PG --> NW["通知 Worker"]
-  PG --> MW["维护 Worker"]
-  NW --> Channels["飞书 / 企业微信 / 钉钉"]
-  API -. "认证实时事件" .-> Web
-```
-
-### 主要技术组成
-
-- **Web**：React、Vite、TanStack Query、Tailwind CSS
-- **API**：NestJS、Fastify、Prisma
-- **数据存储**：PostgreSQL
-- **缓存与实时协调**：Redis
-- **附件存储**：S3 兼容对象存储
-- **后台任务**：通知 Worker、维护 Worker
-- **部署形态**：容器化单服务器基线，可按明确的容量和隔离需求扩展
-
-### 架构原则
-
-- 业务数据以服务端和 PostgreSQL 为准，浏览器只保存无业务含义的界面偏好。
-- 所有业务访问同时校验组织、项目成员关系和细粒度权限。
-- 关键写操作保留历史、审计和领域事件，避免通知等外部失败回滚业务事实。
-- API 保持无状态，后台任务与实时更新沿用清晰的数据和事件边界。
-- 在没有明确容量或故障隔离需求前保持模块化单体，控制运维复杂度。
 
 ## 适用场景
 
