@@ -42,7 +42,7 @@ flowchart LR
 
 <img width="2932" height="2332" alt="20261209-123355" src="https://github.com/user-attachments/assets/bc37288d-964b-4642-ba77-080087f1c8c7" />
 
-<img width="2932" height="2310" alt="image" src="https://github.com/user-attachments/assets/c6963efe-2271-4ace-949e-c340484c0ee5" />
+<img width="2932" height="2310" alt="20261209-123648" src="https://github.com/user-attachments/assets/30c36034-c1a5-4a73-a9a0-b3e3f03e4774" />
 
 ## 缺陷跟踪
 
