@@ -38,9 +38,11 @@ flowchart LR
 
 需求按照“需求梳理 → 需求评审 → 开发实现 → 测试验证 → 业务验收 → 发布上线 → 已交付”的主路径推进。团队可以在需求下安排阶段任务、维护负责人和计划日期，并通过需求全景查看整体排期与风险。
 
+<img width="2932" height="2918" alt="20261209-114926" src="https://github.com/user-attachments/assets/c86294d5-93cd-49db-bca9-f7acfbb3f268" />
 
-> **截图占位｜需求管理**<br>
-> 展示需求评估、交付推进或需求全景页面。后续可在此处替换为平台实际截图。
+<img width="2932" height="2332" alt="20261209-123355" src="https://github.com/user-attachments/assets/bc37288d-964b-4642-ba77-080087f1c8c7" />
+
+<img width="2932" height="2310" alt="image" src="https://github.com/user-attachments/assets/c6963efe-2271-4ace-949e-c340484c0ee5" />
 
 ## 缺陷跟踪
 
